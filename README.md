@@ -72,23 +72,23 @@ Acesse: https://dock.html-5.me/?i=2
 
 Tecnologias utilizadas
 
-PHP
+-PHP
 
-MySQL
+-MySQL
 
-HTML5
+-HTML5
 
-CSS3
+-CSS3
 
-JavaScript
+-JavaScript
 
-Bootstrap 5
+-Bootstrap 5
 
-Leaflet
+-Leaflet
 
-OpenStreetMap
+-OpenStreetMap
 
-Execução local
+-Execução local
 
 O código-fonte também está disponível para consulta e execução em ambiente local, mediante configuração de um servidor PHP e banco de dados MySQL.
 
