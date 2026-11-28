@@ -1,0 +1,41 @@
+# Configurações e informações privadas
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários e backups
+*.tmp
+*.bak
+*.old
+*.swp
+*~
+
+# Banco de dados local e backups
+/dock.sql
+/MIGRACAO-MAPA-LOJAS.sql
+*.sqlite
+*.sqlite3
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configurações de editores
+.vscode/
+.idea/
+
+# Dependências e caches
+/vendor/
+/node_modules/
+/.cache/
+
+# Arquivos enviados localmente pelos usuários
+/uploads/*
+!/uploads/.gitkeep
+
+/app/config/database.php

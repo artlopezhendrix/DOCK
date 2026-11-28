@@ -1,0 +1,13 @@
+<?php
+require_once __DIR__ . '/app/config/database.php';
+require_once __DIR__ . '/app/helpers/auth.php';
+require_once __DIR__ . '/app/helpers/layout.php';
+require_role('consumer'); $user=current_user();
+$stmt=$pdo->prepare("SELECT r.*, wi.created_at AS saved_at, COUNT(DISTINCT sl.id) AS offers, MIN(CASE WHEN sl.status='available' THEN sl.price END) AS lowest_price FROM wishlist_items wi JOIN records r ON r.id=wi.record_id LEFT JOIN store_listings sl ON sl.record_id=r.id WHERE wi.user_id=:uid GROUP BY r.id,wi.created_at ORDER BY wi.created_at DESC");
+$stmt->execute(['uid'=>$user['id']]); $items=$stmt->fetchAll();
+page_start('Minha wishlist');
+?>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><p class="muted small text-uppercase fw-bold mb-1">Sua coleção desejada</p><h1 class="section-title">Minha wishlist</h1><p class="muted">Discos que você está procurando, reunidos em um só lugar.</p></div><a class="btn btn-outline-light" href="index.php#catalogo">Explorar discos</a></div>
+<?php if(!$items): ?><div class="panel p-5 text-center"><h3>Sua wishlist está vazia.</h3><p class="muted">Explore o catálogo e salve os discos que procura.</p><a class="btn btn-wine" href="index.php#catalogo">Começar a garimpar</a></div><?php else: ?>
+<div class="row g-3"><?php foreach($items as $item): ?><div class="col-md-6 col-lg-4"><div class="panel p-3 h-100"><div class="d-flex gap-3 align-items-start"><?php if($item['cover_url']): ?><img src="<?=e($item['cover_url'])?>" alt="Capa" style="width:100px;height:100px;object-fit:cover;border-radius:8px" onerror="this.style.display='none'" referrerpolicy="no-referrer"><?php endif; ?><div><strong><?=e($item['artist'])?></strong><div><?=e($item['title'])?></div><small class="muted"><?=e((string)$item['release_year'])?> · <?=e($item['genre']??'')?></small></div></div><hr><div class="d-flex justify-content-between align-items-center"><span class="small muted"><?= (int)$item['offers'] ?> oferta(s) cadastrada(s)</span><?php if($item['lowest_price']!==null): ?><strong>Desde R$ <?=number_format((float)$item['lowest_price'],2,',','.')?></strong><?php else: ?><span class="small muted">Sem ofertas disponíveis</span><?php endif; ?></div><form method="post" action="wishlist-toggle.php" class="mt-3"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><input type="hidden" name="record_id" value="<?=(int)$item['id']?>"><input type="hidden" name="return" value="wishlist.php"><button class="btn btn-sm btn-outline-danger">Remover da wishlist</button></form></div></div><?php endforeach; ?></div><?php endif; ?>
+<?php page_end(); ?>
